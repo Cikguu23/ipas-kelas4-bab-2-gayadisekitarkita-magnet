@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Magnetik Si Petualang Sains</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            min-height: 100vh;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        .game-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 3px solid #FF6B6B;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .magnet-animation {
+            animation: magnetPull 2s ease-in-out infinite;
+        }
+        @keyframes magnetPull {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .draggable {
+            cursor: grab;
+            transition: transform 0.2s;
+        }
+        .draggable:hover {
+            transform: scale(1.1);
+        }
+        .drop-zone {
+            border: 3px dashed #4ECDC4;
+            background: rgba(78, 205, 196, 0.1);
+        }
+        .correct {
+            background: rgba(46, 204, 113, 0.3);
+            border-color: #2ECC71;
+        }
+        .incorrect {
+            background: rgba(231, 76, 60, 0.3);
+            border-color: #E74C3C;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white bg-opacity-90 backdrop-blur-md shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-orange-600">🧲 Misi Magnetik Si Petualang Sains</h1>
+                <div class="flex space-x-4">
+                    <button onclick="showPage('home')" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">🏠 Beranda</button>
+                    <button onclick="showPage('material')" class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition">📚 Materi</button>
+                    <button onclick="showPage('quiz')" class="px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition">🎮 Quiz</button>
+                    <button onclick="showPage('ranking')" class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition">🏆 Peringkat</button>
+                    <button onclick="showPage('recap')" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">📊 Rekap</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page min-h-screen flex items-center justify-center p-8">
+        <div class="game-card rounded-3xl p-12 text-center max-w-4xl">
+            <div class="magnet-animation text-8xl mb-6">🧲</div>
+            <h1 class="text-5xl font-bold text-orange-600 mb-4">Misi Magnetik</h1>
+            <h2 class="text-3xl font-bold text-blue-600 mb-6">Si Petualang Sains</h2>
+            <p class="text-xl text-gray-700 mb-8">Bergabunglah dengan Raka Si Penjelajah dalam petualangan seru mempelajari gaya magnet!</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <div class="text-center">
+                    <div class="text-4xl mb-2">🎯</div>
+                    <p class="text-sm font-semibold">4 Level Seru</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2">🏆</div>
+                    <p class="text-sm font-semibold">Sistem Poin</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2">📊</div>
+                    <p class="text-sm font-semibold">Laporan Excel</p>
+                </div>
+            </div>
+            <button onclick="showPage('material')" class="bg-gradient-to-r from-orange-500 to-red-500 text-white text-2xl font-bold py-4 px-12 rounded-full hover:from-orange-600 hover:to-red-600 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                🚀 MULAI PETUALANGAN!
+            </button>
+        </div>
+    </div>
+
+    <!-- Material Page -->
+    <div id="material" class="page hidden min-h-screen p-8">
+        <div class="container mx-auto max-w-6xl">
+            <div class="game-card rounded-3xl p-8 mb-8">
+                <h2 class="text-4xl font-bold text-center text-orange-600 mb-8">📚 Materi: Menyelidiki Gaya Magnet</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-blue-100 rounded-2xl p-6">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-4">🧲 Apa itu Magnet?</h3>
+                        <p class="text-gray-700 leading-relaxed">Magnet adalah sebuah benda yang terbuat dari besi dan memiliki gaya. Magnet dapat menarik benda yang terbuat dari besi, nikel, dan kobalt.</p>
+                        <div class="mt-4 text-6xl text-center">🧲</div>
+                    </div>
+                    
+                    <div class="bg-green-100 rounded-2xl p-6">
+                        <h3 class="text-2xl font-bold text-green-600 mb-4">⚡ Kutub Magnet</h3>
+                        <p class="text-gray-700 leading-relaxed">Magnet memiliki dua kutub: Utara (U) dan Selatan (S). Gaya magnet paling kuat ada di kedua kutubnya.</p>
+                        <div class="mt-4 flex justify-center space-x-4">
+                            <div class="bg-red-500 text-white px-4 py-2 rounded">U</div>
+                            <div class="bg-blue-500 text-white px-4 py-2 rounded">S</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-purple-100 rounded-2xl p-6">
+                        <h3 class="text-2xl font-bold text-purple-600 mb-4">🔄 Sifat Kutub</h3>
+                        <p class="text-gray-700 leading-relaxed">Kutub sejenis akan saling menolak, kutub berbeda akan saling tarik-menarik.</p>
+                        <div class="mt-4 text-center">
+                            <div class="text-2xl">U ↔ S = Tarik 💕</div>
+                            <div class="text-2xl">U ↔ U = Tolak 💥</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-yellow-100 rounded-2xl p-6">
+                        <h3 class="text-2xl font-bold text-yellow-600 mb-4">🏠 Kegunaan Magnet</h3>
+                        <p class="text-gray-700 leading-relaxed">Magnet digunakan dalam kompas, pintu kulkas, kereta maglev, dan banyak alat elektronik.</p>
+                        <div class="mt-4 flex justify-center space-x-2 text-3xl">
+                            🧭 🚪 🚄 📱
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <button onclick="showPage('quiz')" class="bg-gradient-to-r from-green-500 to-blue-500 text-white text-xl font-bold py-3 px-8 rounded-full hover:from-green-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300">
+                        🎮 Lanjut ke Quiz!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Page -->
+    <div id="quiz" class="page hidden min-h-screen p-8">
+        <div class="container mx-auto max-w-4xl">
+            <!-- Student Info Form -->
+            <div id="studentForm" class="game-card rounded-3xl p-8 mb-8">
+                <h2 class="text-3xl font-bold text-center text-orange-600 mb-6">👨‍🎓 Data Peserta Didik</h2>
+                <div class="max-w-md mx-auto space-y-4">
+                    <div>
+                        <label class="block text-lg font-semibold text-gray-700 mb-2">🏫 Nama Sekolah:</label>
+                        <input type="text" id="schoolName" class="w-full px-4 py-3 border-2 border-orange-300 rounded-lg focus:border-orange-500 focus:outline-none text-lg" placeholder="Masukkan nama sekolah">
+                    </div>
+                    <div>
+                        <label class="block text-lg font-semibold text-gray-700 mb-2">👤 Nama Siswa:</label>
+                        <input type="text" id="studentName" class="w-full px-4 py-3 border-2 border-orange-300 rounded-lg focus:border-orange-500 focus:outline-none text-lg" placeholder="Masukkan nama siswa">
+                    </div>
+                    <button onclick="startQuiz()" class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white text-xl font-bold py-3 rounded-lg hover:from-orange-600 hover:to-red-600 transition-all duration-300">
+                        🚀 Mulai Quiz!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Game -->
+            <div id="quizGame" class="hidden">
+                <!-- Level 1: Tebak Benda Magnetik -->
+                <div id="level1" class="game-card rounded-3xl p-8 mb-8">
+                    <h3 class="text-2xl font-bold text-center text-green-600 mb-4">🟢 Level 1: Tebak Benda Magnetik</h3>
+                    <div class="text-center mb-4">
+                        <span class="bg-green-100 px-4 py-2 rounded-full text-lg font-semibold">Soal <span id="level1Question">1</span>/3</span>
+                    </div>
+                    
+                    <!-- Question 1 -->
+                    <div id="level1q1" class="question-container">
+                        <p class="text-center text-lg mb-6">Pilih benda yang BISA ditarik magnet! (Benda dari besi, nikel, kobalt)</p>
+                        <div class="grid grid-cols-4 gap-4 mb-6">
+                            <div class="draggable bg-white p-4 rounded-lg text-center text-4xl cursor-pointer hover:bg-blue-100 transition" data-magnetic="true" onclick="checkLevel1Answer(this, true)">🔩<br><small>Paku Besi</small></div>
+                            <div class="draggable bg-white p-4 rounded-lg text-center text-4xl cursor-pointer hover:bg-blue-100 transition" data-magnetic="false" onclick="checkLevel1Answer(this, false)">🪵<br><small>Kayu</small></div>
+                            <div class="draggable bg-white p-4 rounded-lg text-center text-4xl cursor-pointer hover:bg-blue-100 transition" data-magnetic="true" onclick="checkLevel1Answer(this, true)">📎<br><small>Klip Besi</small></div>
+                            <div class="draggable bg-white p-4 rounded-lg text-center text-4xl cursor-pointer hover:bg-blue-100 transition" data-magnetic="false" onclick="checkLevel1Answer(this, false)">🧸<br><small>Boneka</small></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 2 -->
+                    <div id="level1q2" class="question-container hidden">
+                        <p class="text-center text-lg mb-6">Pilih benda yang TIDAK bisa ditarik magnet! (Bukan dari besi)</p>
+                        <div class="grid grid-cols-4 gap-4 mb-6">
+                            <div class="draggable bg-white p-4 rounded-lg text-center text-4xl cursor-pointer hover:bg-blue-100 transition" data-magnetic="false" onclick="checkLevel1Answer(this, true)">🪣<br><small>Ember Plastik</small></div>
+                            <div class="draggable bg-white p-4 rounded-lg text-center text-4xl cursor-pointer hover:bg-blue-100 transition" data-magnetic="true" onclick="checkLevel1Answer(this, false)">🔧<br><small>Kunci Besi</small></div>
+                            <div class="draggable bg-white p-4 rounded-lg text-center text-4xl cursor-pointer hover:bg-blue-100 transition" data-magnetic="false" onclick="checkLevel1Answer(this, true)">🧻<br><small>Kertas</small></div>
+                            <div class="draggable bg-white p-4 rounded-lg text-center text-4xl cursor-pointer hover:bg-blue-100 transition" data-magnetic="true" onclick="checkLevel1Answer(this, false)">⚙️<br><small>Gear Besi</small></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3 -->
+                    <div id="level1q3" class="question-container hidden">
+                        <p class="text-center text-lg mb-6">Magnet dapat menarik benda tanpa menyentuhnya. Pilih yang benar!</p>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel1Answer(this, true)">
+                                <div class="text-4xl mb-2">🧲➡️📎</div>
+                                <p class="font-semibold">Magnet menarik klip dari jarak dekat</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel1Answer(this, false)">
+                                <div class="text-4xl mb-2">🧲🤏📎</div>
+                                <p class="font-semibold">Magnet harus menyentuh klip untuk menarik</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="nextLevel(2)" id="level1Next" class="hidden bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition">Level Selanjutnya 🔵</button>
+                    </div>
+                </div>
+
+                <!-- Level 2: Uji Kutub -->
+                <div id="level2" class="hidden game-card rounded-3xl p-8 mb-8">
+                    <h3 class="text-2xl font-bold text-center text-blue-600 mb-4">🔵 Level 2: Uji Kutub Magnet</h3>
+                    <div class="text-center mb-4">
+                        <span class="bg-blue-100 px-4 py-2 rounded-full text-lg font-semibold">Soal <span id="level2Question">1</span>/3</span>
+                    </div>
+                    
+                    <!-- Question 1 -->
+                    <div id="level2q1" class="question-container">
+                        <p class="text-center text-lg mb-6">Apa yang terjadi jika kutub Utara bertemu kutub Selatan?</p>
+                        <div class="flex justify-center items-center space-x-8 mb-8">
+                            <div class="bg-red-500 text-white text-2xl font-bold px-6 py-4 rounded-lg">U</div>
+                            <div class="text-4xl">↔</div>
+                            <div class="bg-blue-500 text-white text-2xl font-bold px-6 py-4 rounded-lg">S</div>
+                        </div>
+                        <div class="flex justify-center space-x-4 mb-6">
+                            <button onclick="checkLevel2Answer('attract', true)" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition">💕 Tarik-Menarik</button>
+                            <button onclick="checkLevel2Answer('repel', false)" class="bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600 transition">💥 Tolak-Menolak</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 2 -->
+                    <div id="level2q2" class="question-container hidden">
+                        <p class="text-center text-lg mb-6">Apa yang terjadi jika kutub Utara bertemu kutub Utara?</p>
+                        <div class="flex justify-center items-center space-x-8 mb-8">
+                            <div class="bg-red-500 text-white text-2xl font-bold px-6 py-4 rounded-lg">U</div>
+                            <div class="text-4xl">↔</div>
+                            <div class="bg-red-500 text-white text-2xl font-bold px-6 py-4 rounded-lg">U</div>
+                        </div>
+                        <div class="flex justify-center space-x-4 mb-6">
+                            <button onclick="checkLevel2Answer('attract', false)" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition">💕 Tarik-Menarik</button>
+                            <button onclick="checkLevel2Answer('repel', true)" class="bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600 transition">💥 Tolak-Menolak</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3 -->
+                    <div id="level2q3" class="question-container hidden">
+                        <p class="text-center text-lg mb-6">Di bagian mana gaya magnet paling kuat?</p>
+                        <div class="flex justify-center mb-8">
+                            <div class="bg-gray-300 px-8 py-4 rounded-lg flex items-center space-x-2">
+                                <div class="bg-red-500 text-white px-3 py-2 rounded">U</div>
+                                <div class="bg-gray-400 px-6 py-2">Tengah</div>
+                                <div class="bg-blue-500 text-white px-3 py-2 rounded">S</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center space-x-4 mb-6">
+                            <button onclick="checkLevel2Answer('poles', true)" class="bg-purple-500 text-white px-6 py-3 rounded-lg hover:bg-purple-600 transition">🎯 Di Kedua Kutub</button>
+                            <button onclick="checkLevel2Answer('center', false)" class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition">📍 Di Bagian Tengah</button>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="nextLevel(3)" id="level2Next" class="hidden bg-yellow-500 text-white px-6 py-3 rounded-lg hover:bg-yellow-600 transition">Level Selanjutnya 🟡</button>
+                    </div>
+                </div>
+
+                <!-- Level 3: Magnet di Sekitar Kita -->
+                <div id="level3" class="hidden game-card rounded-3xl p-8 mb-8">
+                    <h3 class="text-2xl font-bold text-center text-yellow-600 mb-4">🟡 Level 3: Magnet di Sekitar Kita</h3>
+                    <div class="text-center mb-4">
+                        <span class="bg-yellow-100 px-4 py-2 rounded-full text-lg font-semibold">Soal <span id="level3Question">1</span>/3</span>
+                    </div>
+                    
+                    <!-- Question 1 -->
+                    <div id="level3q1" class="question-container">
+                        <p class="text-center text-lg mb-6">Pilih alat yang menggunakan magnet sebagai penunjuk arah!</p>
+                        <div class="grid grid-cols-3 gap-6 mb-6">
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel3Answer(this, true, 'Kompas menggunakan jarum magnet untuk menunjuk arah!')">
+                                <div class="text-6xl mb-2">🧭</div>
+                                <p class="font-semibold">Kompas</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel3Answer(this, false, 'Jam tidak menggunakan magnet untuk penunjuk arah')">
+                                <div class="text-6xl mb-2">⏰</div>
+                                <p class="font-semibold">Jam</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel3Answer(this, false, 'Pensil tidak menggunakan magnet')">
+                                <div class="text-6xl mb-2">✏️</div>
+                                <p class="font-semibold">Pensil</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 2 -->
+                    <div id="level3q2" class="question-container hidden">
+                        <p class="text-center text-lg mb-6">Pilih alat rumah tangga yang menggunakan magnet agar tertutup rapat!</p>
+                        <div class="grid grid-cols-3 gap-6 mb-6">
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel3Answer(this, false, 'Jendela biasa tidak menggunakan magnet')">
+                                <div class="text-6xl mb-2">🪟</div>
+                                <p class="font-semibold">Jendela</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel3Answer(this, true, 'Pintu kulkas menggunakan magnet agar tertutup rapat!')">
+                                <div class="text-6xl mb-2">🚪</div>
+                                <p class="font-semibold">Pintu Kulkas</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel3Answer(this, false, 'Kursi tidak menggunakan magnet')">
+                                <div class="text-6xl mb-2">🪑</div>
+                                <p class="font-semibold">Kursi</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3 -->
+                    <div id="level3q3" class="question-container hidden">
+                        <p class="text-center text-lg mb-6">Pilih kendaraan yang menggunakan magnet untuk bergerak lebih cepat dan mulus!</p>
+                        <div class="grid grid-cols-3 gap-6 mb-6">
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel3Answer(this, false, 'Sepeda tidak menggunakan magnet untuk bergerak')">
+                                <div class="text-6xl mb-2">🚲</div>
+                                <p class="font-semibold">Sepeda</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel3Answer(this, true, 'Kereta Maglev menggunakan magnet untuk bergerak cepat dan mulus!')">
+                                <div class="text-6xl mb-2">🚄</div>
+                                <p class="font-semibold">Kereta Maglev</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel3Answer(this, false, 'Mobil biasa tidak menggunakan magnet untuk bergerak')">
+                                <div class="text-6xl mb-2">🚗</div>
+                                <p class="font-semibold">Mobil</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="nextLevel(4)" id="level3Next" class="hidden bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600 transition">Level Terakhir 🔴</button>
+                    </div>
+                </div>
+
+                <!-- Level 4: Tantangan Magnet -->
+                <div id="level4" class="hidden game-card rounded-3xl p-8 mb-8">
+                    <h3 class="text-2xl font-bold text-center text-red-600 mb-4">🔴 Level 4: Tantangan Magnet</h3>
+                    <div class="text-center mb-4">
+                        <span class="bg-red-100 px-4 py-2 rounded-full text-lg font-semibold">Soal <span id="level4Question">1</span>/3</span>
+                    </div>
+                    
+                    <!-- Question 1 -->
+                    <div id="level4q1" class="question-container">
+                        <p class="text-center text-lg mb-6">Mengapa magnet dapat menarik benda dari jarak jauh?</p>
+                        <div class="grid grid-cols-2 gap-6 mb-6">
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel4Answer(this, true, 'Benar! Magnet memiliki gaya yang dapat bekerja tanpa menyentuh benda!')">
+                                <div class="text-4xl mb-2">🧲➡️📎</div>
+                                <p class="font-semibold">Magnet memiliki gaya yang dapat bekerja dari jarak tertentu</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel4Answer(this, false, 'Salah! Magnet tidak perlu menyentuh benda untuk menariknya')">
+                                <div class="text-4xl mb-2">🧲🤏📎</div>
+                                <p class="font-semibold">Magnet harus menyentuh benda untuk menariknya</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 2 -->
+                    <div id="level4q2" class="question-container hidden">
+                        <p class="text-center text-lg mb-6">Apa yang terjadi dengan kekuatan magnet jika jaraknya semakin jauh?</p>
+                        <div class="grid grid-cols-2 gap-6 mb-6">
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel4Answer(this, true, 'Benar! Semakin jauh jarak, semakin lemah gaya magnetnya!')">
+                                <div class="text-4xl mb-2">🧲 ↔️ 📎</div>
+                                <p class="font-semibold">Kekuatan magnet semakin lemah jika jaraknya jauh</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel4Answer(this, false, 'Salah! Kekuatan magnet bergantung pada jarak')">
+                                <div class="text-4xl mb-2">🧲 ⚡ 📎</div>
+                                <p class="font-semibold">Kekuatan magnet selalu sama di semua jarak</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3 -->
+                    <div id="level4q3" class="question-container hidden">
+                        <p class="text-center text-lg mb-6">Selain besi, logam apa lagi yang bisa ditarik magnet?</p>
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="bg-white p-4 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel4Answer(this, true, 'Benar! Nikel adalah logam yang bisa ditarik magnet!')">
+                                <div class="text-3xl mb-2">🪙</div>
+                                <p class="font-semibold">Nikel</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel4Answer(this, false, 'Salah! Emas tidak bisa ditarik magnet')">
+                                <div class="text-3xl mb-2">🥇</div>
+                                <p class="font-semibold">Emas</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center cursor-pointer hover:bg-blue-100 transition" onclick="checkLevel4Answer(this, true, 'Benar! Kobalt adalah logam yang bisa ditarik magnet!')">
+                                <div class="text-3xl mb-2">⚙️</div>
+                                <p class="font-semibold">Kobalt</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="finishQuiz()" id="level4Next" class="hidden bg-purple-500 text-white px-6 py-3 rounded-lg hover:bg-purple-600 transition">🏆 Selesai Quiz!</button>
+                    </div>
+                </div>
+
+                <!-- Score Display -->
+                <div class="text-center">
+                    <div class="bg-white rounded-lg p-4 inline-block">
+                        <span class="text-xl font-bold">Skor: <span id="score" class="text-green-600">0</span>/100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ranking Page -->
+    <div id="ranking" class="page hidden min-h-screen p-8">
+        <div class="container mx-auto max-w-4xl">
+            <div class="game-card rounded-3xl p-8">
+                <h2 class="text-3xl font-bold text-center text-yellow-600 mb-8">🏆 Peringkat Siswa</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full bg-white rounded-lg overflow-hidden shadow-lg">
+                        <thead class="bg-gradient-to-r from-yellow-400 to-orange-400 text-white">
+                            <tr>
+                                <th class="px-6 py-4 text-left">Peringkat</th>
+                                <th class="px-6 py-4 text-left">Nama Siswa</th>
+                                <th class="px-6 py-4 text-left">Sekolah</th>
+                                <th class="px-6 py-4 text-left">Skor</th>
+                                <th class="px-6 py-4 text-left">Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingTable">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recap Page -->
+    <div id="recap" class="page hidden min-h-screen p-8">
+        <div class="container mx-auto max-w-6xl">
+            <div class="game-card rounded-3xl p-8">
+                <h2 class="text-3xl font-bold text-center text-red-600 mb-8">📊 Rekap Hasil Quiz</h2>
+                
+                <!-- School Filter -->
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-gray-700 mb-2">🏫 Filter Sekolah:</label>
+                    <select id="schoolFilter" onchange="filterBySchool()" class="px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none">
+                        <option value="">Semua Sekolah</option>
+                    </select>
+                </div>
+                
+                <div class="overflow-x-auto mb-6">
+                    <table class="w-full bg-white rounded-lg overflow-hidden shadow-lg">
+                        <thead class="bg-gradient-to-r from-red-400 to-pink-400 text-white">
+                            <tr>
+                                <th class="px-6 py-4 text-left">No</th>
+                                <th class="px-6 py-4 text-left">Nama Siswa</th>
+                                <th class="px-6 py-4 text-left">Sekolah</th>
+                                <th class="px-6 py-4 text-left">Skor</th>
+                                <th class="px-6 py-4 text-left">Tanggal</th>
+                                <th class="px-6 py-4 text-left">Waktu Pengerjaan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recapTable">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="text-center">
+                    <button onclick="exportToExcel()" class="bg-gradient-to-r from-green-500 to-blue-500 text-white text-xl font-bold py-3 px-8 rounded-lg hover:from-green-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300">
+                        📥 Export ke Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentStudent = {};
+        let currentScore = 0;
+        let startTime = null;
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+        let currentLevel = 1;
+        let level1Correct = 0;
+        let level1Question = 1;
+        let level2Correct = 0;
+        let level2Question = 1;
+        let level3Correct = 0;
+        let level3Question = 1;
+        let level4Correct = 0;
+        let level4Question = 1;
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            
+            if (pageId === 'ranking') {
+                updateRankingTable();
+            } else if (pageId === 'recap') {
+                updateRecapTable();
+                updateSchoolFilter();
+            }
+        }
+
+        // Start quiz
+        function startQuiz() {
+            const schoolName = document.getElementById('schoolName').value.trim();
+            const studentName = document.getElementById('studentName').value.trim();
+            
+            if (!schoolName || !studentName) {
+                alert('Mohon isi nama sekolah dan nama siswa!');
+                return;
+            }
+            
+            currentStudent = {
+                name: studentName,
+                school: schoolName,
+                startTime: new Date(),
+                score: 0
+            };
+            
+            startTime = new Date();
+            document.getElementById('studentForm').classList.add('hidden');
+            document.getElementById('quizGame').classList.remove('hidden');
+            
+            // Reset all question counters
+            level1Question = 1;
+            level2Question = 1;
+            level3Question = 1;
+            level4Question = 1;
+            level1Correct = 0;
+            level2Correct = 0;
+            level3Correct = 0;
+            level4Correct = 0;
+        }
+
+        // Level 1 Answer Check
+        function checkLevel1Answer(element, isCorrect) {
+            if (isCorrect) {
+                element.classList.add('correct');
+                level1Correct++;
+                playSound('correct');
+                
+                // Show next question or complete level
+                setTimeout(() => {
+                    if (level1Question < 3) {
+                        document.getElementById(`level1q${level1Question}`).classList.add('hidden');
+                        level1Question++;
+                        document.getElementById(`level1q${level1Question}`).classList.remove('hidden');
+                        document.getElementById('level1Question').textContent = level1Question;
+                    } else {
+                        currentScore += Math.round(100/4); // 25 points per level
+                        document.getElementById('score').textContent = currentScore;
+                        document.getElementById('level1Next').classList.remove('hidden');
+                    }
+                }, 1000);
+            } else {
+                element.classList.add('incorrect');
+                playSound('incorrect');
+                setTimeout(() => element.classList.remove('incorrect'), 1000);
+            }
+            element.style.pointerEvents = 'none';
+        }
+
+        // Level 2 Answer Check
+        function checkLevel2Answer(answer, isCorrect) {
+            if (isCorrect) {
+                level2Correct++;
+                playSound('correct');
+                
+                // Visual feedback
+                event.target.classList.add('correct');
+                
+                setTimeout(() => {
+                    if (level2Question < 3) {
+                        document.getElementById(`level2q${level2Question}`).classList.add('hidden');
+                        level2Question++;
+                        document.getElementById(`level2q${level2Question}`).classList.remove('hidden');
+                        document.getElementById('level2Question').textContent = level2Question;
+                        
+                        // Reset button states
+                        document.querySelectorAll('#level2 button').forEach(btn => {
+                            btn.classList.remove('correct', 'incorrect');
+                            btn.style.pointerEvents = 'auto';
+                        });
+                    } else {
+                        currentScore += Math.round(100/4);
+                        document.getElementById('score').textContent = currentScore;
+                        document.getElementById('level2Next').classList.remove('hidden');
+                    }
+                }, 1000);
+            } else {
+                playSound('incorrect');
+                event.target.classList.add('incorrect');
+                setTimeout(() => event.target.classList.remove('incorrect'), 1000);
+            }
+        }
+
+        // Level 3 Answer Check
+        function checkLevel3Answer(element, isCorrect, info) {
+            if (isCorrect) {
+                element.classList.add('correct');
+                level3Correct++;
+                playSound('correct');
+                
+                // Show info balloon
+                const balloon = document.createElement('div');
+                balloon.className = 'absolute bg-blue-500 text-white p-2 rounded-lg text-sm z-10';
+                balloon.textContent = info;
+                balloon.style.top = '-60px';
+                balloon.style.left = '50%';
+                balloon.style.transform = 'translateX(-50%)';
+                element.style.position = 'relative';
+                element.appendChild(balloon);
+                
+                setTimeout(() => {
+                    balloon.remove();
+                    if (level3Question < 3) {
+                        document.getElementById(`level3q${level3Question}`).classList.add('hidden');
+                        level3Question++;
+                        document.getElementById(`level3q${level3Question}`).classList.remove('hidden');
+                        document.getElementById('level3Question').textContent = level3Question;
+                        
+                        // Reset all elements
+                        document.querySelectorAll('#level3 .cursor-pointer').forEach(el => {
+                            el.classList.remove('correct', 'incorrect');
+                            el.style.pointerEvents = 'auto';
+                            el.style.position = 'static';
+                        });
+                    } else {
+                        currentScore += Math.round(100/4);
+                        document.getElementById('score').textContent = currentScore;
+                        document.getElementById('level3Next').classList.remove('hidden');
+                    }
+                }, 2000);
+            } else {
+                element.classList.add('incorrect');
+                playSound('incorrect');
+                setTimeout(() => element.classList.remove('incorrect'), 1000);
+            }
+            element.style.pointerEvents = 'none';
+        }
+
+        // Level 4 Answer Check
+        function checkLevel4Answer(element, isCorrect, info) {
+            if (isCorrect) {
+                element.classList.add('correct');
+                level4Correct++;
+                playSound('correct');
+                
+                // Show info balloon
+                const balloon = document.createElement('div');
+                balloon.className = 'absolute bg-green-500 text-white p-2 rounded-lg text-sm z-10';
+                balloon.textContent = info;
+                balloon.style.top = '-60px';
+                balloon.style.left = '50%';
+                balloon.style.transform = 'translateX(-50%)';
+                element.style.position = 'relative';
+                element.appendChild(balloon);
+                
+                setTimeout(() => {
+                    balloon.remove();
+                    if (level4Question < 3) {
+                        document.getElementById(`level4q${level4Question}`).classList.add('hidden');
+                        level4Question++;
+                        document.getElementById(`level4q${level4Question}`).classList.remove('hidden');
+                        document.getElementById('level4Question').textContent = level4Question;
+                        
+                        // Reset all elements
+                        document.querySelectorAll('#level4 .cursor-pointer').forEach(el => {
+                            el.classList.remove('correct', 'incorrect');
+                            el.style.pointerEvents = 'auto';
+                            el.style.position = 'static';
+                        });
+                    } else {
+                        currentScore += Math.round(100/4);
+                        document.getElementById('score').textContent = currentScore;
+                        document.getElementById('level4Next').classList.remove('hidden');
+                    }
+                }, 2000);
+            } else {
+                element.classList.add('incorrect');
+                playSound('incorrect');
+                setTimeout(() => element.classList.remove('incorrect'), 1000);
+            }
+            element.style.pointerEvents = 'none';
+        }
+
+
+
+        // Next level
+        function nextLevel(level) {
+            document.getElementById(`level${currentLevel}`).classList.add('hidden');
+            document.getElementById(`level${level}`).classList.remove('hidden');
+            currentLevel = level;
+            
+            if (level === 2) {
+                generateRandomPoles();
+            }
+        }
+
+        // Finish quiz
+        function finishQuiz() {
+            const endTime = new Date();
+            const duration = Math.round((endTime - startTime) / 1000);
+            
+            currentStudent.score = currentScore;
+            currentStudent.endTime = endTime;
+            currentStudent.duration = duration;
+            
+            students.push(currentStudent);
+            localStorage.setItem('students', JSON.stringify(students));
+            
+            alert(`Quiz selesai! Skor Anda: ${currentScore}/100`);
+            showPage('ranking');
+        }
+
+        // Update ranking table
+        function updateRankingTable() {
+            const sortedStudents = [...students].sort((a, b) => b.score - a.score);
+            const tbody = document.getElementById('rankingTable');
+            tbody.innerHTML = '';
+            
+            sortedStudents.forEach((student, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-bold">${index + 1}</td>
+                    <td class="px-6 py-4">${student.name}</td>
+                    <td class="px-6 py-4">${student.school}</td>
+                    <td class="px-6 py-4 font-bold text-green-600">${student.score}</td>
+                    <td class="px-6 py-4">${student.duration}s</td>
+                `;
+                
+                if (index < 3) {
+                    row.classList.add('bg-yellow-50');
+                }
+            });
+        }
+
+        // Update recap table
+        function updateRecapTable() {
+            const tbody = document.getElementById('recapTable');
+            tbody.innerHTML = '';
+            
+            students.forEach((student, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td class="px-6 py-4">${index + 1}</td>
+                    <td class="px-6 py-4">${student.name}</td>
+                    <td class="px-6 py-4">${student.school}</td>
+                    <td class="px-6 py-4 font-bold">${student.score}</td>
+                    <td class="px-6 py-4">${student.startTime.toLocaleDateString()}</td>
+                    <td class="px-6 py-4">${student.duration}s</td>
+                `;
+            });
+        }
+
+        // Update school filter
+        function updateSchoolFilter() {
+            const schools = [...new Set(students.map(s => s.school))];
+            const select = document.getElementById('schoolFilter');
+            select.innerHTML = '<option value="">Semua Sekolah</option>';
+            
+            schools.forEach(school => {
+                const option = document.createElement('option');
+                option.value = school;
+                option.textContent = school;
+                select.appendChild(option);
+            });
+        }
+
+        // Filter by school
+        function filterBySchool() {
+            const selectedSchool = document.getElementById('schoolFilter').value;
+            const filteredStudents = selectedSchool ? 
+                students.filter(s => s.school === selectedSchool) : students;
+            
+            const tbody = document.getElementById('recapTable');
+            tbody.innerHTML = '';
+            
+            filteredStudents.forEach((student, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td class="px-6 py-4">${index + 1}</td>
+                    <td class="px-6 py-4">${student.name}</td>
+                    <td class="px-6 py-4">${student.school}</td>
+                    <td class="px-6 py-4 font-bold">${student.score}</td>
+                    <td class="px-6 py-4">${student.startTime.toLocaleDateString()}</td>
+                    <td class="px-6 py-4">${student.duration}s</td>
+                `;
+            });
+        }
+
+        // Export to Excel
+        function exportToExcel() {
+            const selectedSchool = document.getElementById('schoolFilter').value;
+            const filteredStudents = selectedSchool ? 
+                students.filter(s => s.school === selectedSchool) : students;
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "No,Nama Siswa,Sekolah,Skor,Tanggal,Waktu Pengerjaan\n";
+            
+            filteredStudents.forEach((student, index) => {
+                csvContent += `${index + 1},"${student.name}","${student.school}",${student.score},"${student.startTime.toLocaleDateString()}","${student.duration}s"\n`;
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `rekap_quiz_magnet_${selectedSchool || 'semua_sekolah'}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Play sound effect
+        function playSound(type) {
+            // Create audio context for sound effects
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            if (type === 'correct') {
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+            } else {
+                oscillator.frequency.setValueAtTime(220, audioContext.currentTime); // A3
+                oscillator.frequency.setValueAtTime(196, audioContext.currentTime + 0.1); // G3
+            }
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'969e57c64553ff86',t:'MTc1NDMxMzUyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
